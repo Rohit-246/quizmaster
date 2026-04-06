@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="QuizMaster — Test your knowledge with interactive quizzes." />
+    <title>QuizMaster — Test Your Knowledge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/css/reset.css" />
+    <link rel="stylesheet" href="src/css/style.css" />
+  </head>
+  <body>
+
+    <!-- Ambient Background -->
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+    <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+    <!-- ======================================================
+         WELCOME SCREEN
+    ====================================================== -->
+    <section class="screen" id="screen-welcome">
+      <div class="card welcome-card">
+        <div class="welcome-icon">🧠</div>
+        <h1 class="welcome-title">QuizMaster</h1>
+        <p class="welcome-subtitle">
+          Challenge yourself with <strong>10 exciting questions</strong>.<br/>
+          You have <strong>10 minutes</strong> — answer at your own pace!
+        </p>
+
+        <div class="info-chips">
+          <div class="chip"><span>❓</span> 10 Questions</div>
+          <div class="chip"><span>⏱️</span> 10 Min Total</div>
+          <div class="chip"><span>🔄</span> Change Answers</div>
+          <div class="chip"><span>🌐</span> General Knowledge</div>
+        </div>
+
+        <div class="welcome-rules">
+          <div class="rule-item"><span class="rule-icon">✔</span> Navigate freely with Previous &amp; Next</div>
+          <div class="rule-item"><span class="rule-icon">✔</span> Change your answer any time before submitting</div>
+          <div class="rule-item"><span class="rule-icon">✔</span> Submit early or wait for the timer</div>
+        </div>
+
+        <button class="btn btn-primary btn-start" id="btn-start">
+          <span>Start Quiz</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         QUIZ SCREEN
+    ====================================================== -->
+    <section class="screen hidden" id="screen-quiz">
+      <div class="quiz-layout">
+
+        <!-- ── Header ── -->
+        <div class="quiz-header">
+          <div class="header-left">
+            <div class="q-badge">
+              <span class="q-badge-label">Question</span>
+              <span class="q-badge-num">
+                <span id="q-current">1</span><span class="q-sep">/</span><span id="q-total">10</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="header-center">
+            <div class="timer-widget" id="timer-widget">
+              <div class="timer-icon-ring" id="timer-icon-ring">⏱</div>
+              <div class="timer-time-val" id="timer-display">10:00</div>
+              <div class="timer-label">remaining</div>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <div class="answered-widget">
+              <div class="answered-count"><span id="answered-count">0</span>/<span id="q-total-right">10</span></div>
+              <div class="answered-label">Answered</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Timer Bar ── -->
+        <div class="timer-bar-track" role="progressbar" aria-label="Time remaining">
+          <div class="timer-bar-fill" id="timer-bar-fill"></div>
+        </div>
+
+        <!-- ── Question Dots Navigation ── -->
+        <div class="dots-wrapper">
+          <div class="q-dots" id="q-dots" role="navigation" aria-label="Question navigation"></div>
+        </div>
+
+        <!-- ── Question Card ── -->
+        <div class="question-card" id="question-card">
+          <div class="q-tag">Question <span id="q-tag-num">1</span></div>
+          <h2 class="question-text" id="question-text">Loading...</h2>
+        </div>
+
+        <!-- ── Options ── -->
+        <div class="options-grid" id="options-grid" role="list"></div>
+
+        <!-- ── Navigation Buttons ── -->
+        <div class="quiz-nav">
+          <button class="btn btn-ghost" id="btn-prev" disabled>
+            <span>←</span> Previous
+          </button>
+          <button class="btn btn-submit-early" id="btn-submit-early">
+            🏁 Submit Quiz
+          </button>
+          <button class="btn btn-next-q" id="btn-next">
+            Next <span>→</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         RESULTS SCREEN
+    ====================================================== -->
+    <section class="screen hidden" id="screen-results">
+      <div class="card results-card">
+        <div class="result-emoji" id="result-emoji">🏆</div>
+        <h2 class="result-grade" id="result-grade">Excellent!</h2>
+        <p class="result-sub" id="result-sub">Amazing performance!</p>
+
+        <!-- SVG Score Defs -->
+        <svg width="0" height="0" style="position:absolute">
+          <defs>
+            <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7c6fff"/>
+              <stop offset="100%" stop-color="#ff6b9d"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="score-ring-wrap">
+          <svg class="score-ring-svg" viewBox="0 0 120 120">
+            <circle class="score-ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="score-ring-fill" id="score-ring-fill" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="score-ring-text">
+            <span class="score-big" id="score-number">0</span>
+            <span class="score-denom">/ 10</span>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="r-stat correct-stat">
+            <span class="r-stat-val" id="rs-correct">0</span>
+            <span class="r-stat-lbl">✅ Correct</span>
+          </div>
+          <div class="r-stat wrong-stat">
+            <span class="r-stat-val" id="rs-wrong">0</span>
+            <span class="r-stat-lbl">❌ Wrong</span>
+          </div>
+          <div class="r-stat skip-stat">
+            <span class="r-stat-val" id="rs-skipped">0</span>
+            <span class="r-stat-lbl">⏩ Skipped</span>
+          </div>
+          <div class="r-stat time-stat">
+            <span class="r-stat-val" id="rs-time">—</span>
+            <span class="r-stat-lbl">⏱ Time Used</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-restart">🔄 Play Again</button>
+          <button class="btn btn-outline" id="btn-review">📋 Review Answers</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         REVIEW SCREEN
+    ====================================================== -->
+    <section class="screen hidden" id="screen-review">
+      <div class="review-page">
+        <div class="review-top">
+          <h2>Answer Review</h2>
+          <button class="btn btn-ghost btn-sm" id="btn-back-results">← Back</button>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SUBMIT CONFIRM MODAL
+    ====================================================== -->
+    <div class="modal-overlay hidden" id="submit-modal">
+      <div class="modal-box">
+        <div class="modal-icon">🏁</div>
+        <h3 class="modal-title">Submit Quiz?</h3>
+        <p class="modal-sub" id="modal-sub">You have answered <strong id="modal-answered">0</strong> out of <strong>10</strong> questions.</p>
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" id="modal-cancel">Keep Going</button>
+          <button class="btn btn-primary btn-sm" id="modal-confirm">Submit Now</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="src/js/questions.js"></script>
+    <script src="src/js/main.js"></script>
+  </body>
+</html>
